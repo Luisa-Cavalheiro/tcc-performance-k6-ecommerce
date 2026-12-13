@@ -1,4 +1,4 @@
-export function generateUser(, vu, iteration) {
+export function generateUser( vu, iteration) {
     const uniqueId = Date.now();
     return {
         name: `Usuario ${uniqueId}`,
