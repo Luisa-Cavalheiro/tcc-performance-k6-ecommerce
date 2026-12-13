@@ -1,0 +1,5 @@
+[
+  { "email": "cliente1@k6tests.com", "password": "123456" },
+  { "email": "cliente2@k6tests.com", "password": "123456" },
+  { "email": "cliente3@k6tests.com", "password": "123456" }
+]
