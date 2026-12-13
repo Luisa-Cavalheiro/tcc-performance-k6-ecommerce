@@ -6,10 +6,6 @@ import { BASE_URL } from '../config/env.js';
 import { scenarios } from '../config/scenarios.js';
 import { generateUser } from '../helpers/dataGenerator.js';
 import {
-    loginDuration,
-    orderDuration,
-    orderSuccessRate,
-    totalOrders,
     checkoutDuration,
     checkoutSuccessRate,
     ordersCreatedCounter    
@@ -41,12 +37,12 @@ export function setup() {
     (max, stage) => Math.max(max, stage.target),
     checkoutScenario.startVUs
   );
-  const catalogMaxVUs = scenarios.catalogo_aberto.maxVUs;
+  const catalogMaxVUs = scenarios.consulta_produtos_aberto.maxVUs;
   const maxVUs = checkoutMaxVUs + catalogMaxVUs;
   const usersByVu = [];
 
   for (let vu = 1; vu <= maxVUs; vu++) {
-    const userTemplate = usersData[(vu - 1) % usersData.length];
+    const userTemplate = users[(vu - 1) % users.length];
     const user = generateUser(`setup_${runId}_vu_${vu}`, userTemplate);
     const regRes = http.post(
       `${BASE_URL}/auth/register`,
@@ -71,8 +67,8 @@ export function jornadaCompra(data) {
   if (!user) {
     throw new Error(`Não há usuário de setup associado ao VU ${__VU}`);
   }
-  const userTemplate = usersData[(__VU - 1) % usersData.length];
-  const uniqueUser = generateUniqueUser(
+  const userTemplate = users[(__VU - 1) % users.length];
+  const uniqueUser = generateUser(
     `vu_${data.runId}_${__VU}_${__ITER}`,
     userTemplate
   );
