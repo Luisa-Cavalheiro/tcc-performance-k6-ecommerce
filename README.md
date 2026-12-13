@@ -28,26 +28,6 @@ Os cenários implementados simulam o comportamento de usuários reais realizando
 
 ---
 
-## ✅ Requisitos Atendidos
-
-Este projeto contempla os seguintes conceitos exigidos na atividade:
-
-| Requisito | Implementação |
-|------------|---------------|
-| Ramp-up e Ramp-down (Stages) | ✅ |
-| Think Time (Sleep) | ✅ |
-| Checks | ✅ |
-| Thresholds | ✅ |
-| Geração dinâmica de dados | ✅ |
-| Reutilização de dados de outras requisições | ✅ |
-| Variáveis de ambiente | ✅ |
-| Data Driven Test com SharedArray | ✅ |
-| Função Setup | ✅ |
-| Métricas customizadas | ✅ |
-| Modelo de carga fechado (Closed Model) | ✅ |
-
----
-
 ## 📂 Estrutura do Projeto
 
 ```text
@@ -157,17 +137,8 @@ k6 run tests/ecommerce.js
 
 Os testes utilizam o modelo de carga fechado (Closed Model), controlando a quantidade de usuários virtuais simultâneos através de estágios.
 
-Exemplo:
 
-```javascript
-stages: [
-  { duration: '30s', target: 10 },
-  { duration: '1m', target: 30 },
-  { duration: '30s', target: 0 }
-]
-```
-
-### Ramp-up e Ramp-down
+## Ramp-up e Ramp-down
 
 Aumento ou redução gradual dos usuários virtuais configurado em config/scenarios.js.
 
@@ -236,8 +207,15 @@ Os testes consideram os seguintes objetivos de nível de serviço (SLO):
 
 ---
 
+## 🏆 Resultados de execução API E-commerce
+
+Os testes de performance mostram que a API apresentou um bom desempenho em termos de tempo de resposta.  Durante a execução foram processadas aproximadamente 1,7 mil requisições, com duração média de 44 ms, percentil 95 de 63 ms. As validações automáticas obtiveram 95,2% de sucesso, porém a taxa de falhas HTTP foi de 4,8%, ultrapassando o limite aceitável de 1% estabelecido pelo SLO. Dessa forma, embora o sistema tenha demonstrado excelente desempenho em relação à latência e capacidade de resposta, os resultados indicam a necessidade de investigação das falhas registradas a fim de garantir maior estabilidade e confiabilidade da aplicação.
+
+---
+
 ## 🏆 Bônus (Análise de Performance)
 
+O teste de investigação executado avalia individualmente endpoints da API utilizando requisições GET válidas, com uma requisição por iteração e aplicação de carga através do executor ramping-arrival-rate. O cenário iniciou com 10 iterações por segundo, aumentou gradualmente até 70 iterações por segundo em 20 segundos, manteve essa carga por 30 segundos e posteriormente realizou o ramp-down até zero em 20 segundos, utilizando preAllocatedVUs: 150 e maxVUs: 200. Os resultados identificaram dois endpoints que não atenderam ao SLO de latência de 400 ms: GET /products?page=1&limit=20, que apresentou duração média de 611,21 ms, e GET /search/products?q=Notebook&page=1&limit=20, com duração média de aproximadamente 1,4 s. Em ambos os casos, os checks de validação atingiram 100% de sucesso, todas as respostas retornaram HTTP 200 e não foram registradas falhas HTTP (0,0% de erros), demonstrando que o problema observado está relacionado exclusivamente ao desempenho e não à estabilidade da aplicação. A taxa média observada durante a execução foi de aproximadamente 51,41 requisições por segundo, valor que considera as fases de ramp-up e ramp-down, embora o platô de carga tenha sido configurado para 70 iterações por segundo. 
 
 ---
 
@@ -271,7 +249,7 @@ Documento contendo:
 
 **Luisa Cavalheiro**
 
-Graduanda em Tecnologia em Sistemas para Internet.
+Engenheira de Qualidade e pós-graduanda em Automação de Testes de Software.
 
 ---
 
