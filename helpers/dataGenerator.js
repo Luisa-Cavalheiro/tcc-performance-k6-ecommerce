@@ -1,8 +1,7 @@
-export function generateUser( vu, iteration) {
-    const uniqueId = Date.now();
+export function generateUser(prefix) {
     return {
-        name: `Usuario ${uniqueId}`,
-        email: `teste_${uniqueId}@K6tests.com`,
-        password: password
+        name: `Usuario ${prefix}`,
+        email: `teste_${prefix}@k6tests.com`,
+        password: '123456'
     };
-} 
+}
