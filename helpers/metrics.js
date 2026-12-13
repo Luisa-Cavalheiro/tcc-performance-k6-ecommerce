@@ -1,5 +1,9 @@
 import { Trend, Rate, Counter } from 'k6/metrics';
 
+export const loginDuration = new Trend(
+    'login_duration',
+    true
+);
 export const checkoutDuration = new Trend(
     'checkout_duration', true
 );
